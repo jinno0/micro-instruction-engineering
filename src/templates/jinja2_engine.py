@@ -202,22 +202,25 @@ Here are some examples:
 Please provide a detailed response.
 {% endblock %}"""
     
-    def create_child_template(self, base_template: str, 
-                             override_blocks: Dict[str, str]) -> str:
+    def create_child_template(self, base_template_name: str = "base.j2", 
+                             override_blocks: Optional[Dict[str, str]] = None) -> str:
         """
         Create a child template that extends a base template.
         
         S1.3: Template inheritance
         
         Args:
-            base_template: Name or content of base template
+            base_template_name: Name of base template to extend (default: "base.j2")
             override_blocks: Dictionary of block names to override content
         
         Returns:
             Jinja2 template string for child template
         """
+        if override_blocks is None:
+            override_blocks = {}
+        
         # Start with extends directive
-        child = '{% extends "base.j2" %}\n\n'
+        child = f'{{% extends "{base_template_name}" %}}\n\n'
         
         # Add block overrides
         for block_name, content in override_blocks.items():
