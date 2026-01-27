@@ -99,7 +99,7 @@ examples/               # Usage examples
 - Write tests for new functionality
 - Ensure test coverage for critical paths
 - Tests should be reproducible and isolated
-- Place tests in appropriate test modules
+- Add test infrastructure as needed
 
 ### Environment Setup
 - Store API keys and secrets in `.env` file (never commit)
