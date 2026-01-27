@@ -84,6 +84,8 @@ examples/               # Usage examples
       description: str
       template: str
       variables: List[str]
+      examples: List[Dict[str, Any]]
+      metadata: Dict[str, Any]
   ```
 
 ## Development Workflow
@@ -94,10 +96,10 @@ examples/               # Usage examples
 3. Use virtual environment for isolation
 
 ### Testing
-- Run tests with: `python -m pytest tests/`
 - Write tests for new functionality
 - Ensure test coverage for critical paths
 - Tests should be reproducible and isolated
+- Place tests in appropriate test modules
 
 ### Environment Setup
 - Store API keys and secrets in `.env` file (never commit)
@@ -207,4 +209,4 @@ prompt = decomposer.create_decomposed_prompt(complex_instruction)
 - Project README: `/README.md`
 - Claude Instructions: `/CLAUDE.md`
 - Agent Documentation: `/AGENTS.md`
-- Concept Sync System: `instructions/advanced/12_concept_sync_system/`
+- Concept Sync Output: `.concept/` directory
