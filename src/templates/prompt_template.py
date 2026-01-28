@@ -5,8 +5,9 @@ Systematic prompt engineering and optimization.
 """
 
 from typing import Dict, List, Any, Optional
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
+from jinja2 import Environment, Template, TemplateSyntaxError
 
 
 @dataclass
@@ -18,9 +19,29 @@ class PromptTemplate:
     variables: List[str]
     examples: List[Dict[str, Any]]
     metadata: Dict[str, Any]
+    _jinja_template: Optional[Template] = field(init=False, default=None, repr=False)
+    _use_jinja: bool = field(init=False, default=False, repr=False)
+
+    def __post_init__(self) -> None:
+        """Initialize Jinja2 rendering when conditional syntax is detected."""
+        self._use_jinja = any(token in self.template for token in ("{%", "{#"))
+        if self._use_jinja:
+            self._jinja_template = self._compile_jinja_template()
+
+    def _compile_jinja_template(self) -> Template:
+        try:
+            env = Environment(autoescape=False)
+            return env.from_string(self.template)
+        except TemplateSyntaxError as exc:
+            raise ValueError(
+                f"Invalid Jinja2 template syntax in {self.name!r}: {exc}"
+            ) from exc
     
     def format(self, **kwargs) -> str:
-        """Format template with variables"""
+        """Format template with variables using Jinja2 when detected."""
+        if self._use_jinja:
+            assert self._jinja_template is not None
+            return self._jinja_template.render(**kwargs)
         return self.template.format(**kwargs)
     
     def validate(self, **kwargs) -> bool:
